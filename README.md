@@ -2,7 +2,17 @@
 
 > Working name. The system's job is to say **TRADE BLOCKED** most of the time, and to explain why.
 
-This repository currently contains the **design**. Nothing here is investment advice. The system is meant to run on a broker **practice account** until the evaluation gates in [docs/06-monitoring-and-evaluation.md](docs/06-monitoring-and-evaluation.md) are passed.
+**Status:** a working local desk with ten agents, a risk kernel, paper trading and a console, in **shadow mode**. No strategy has shown an edge, so it blocks every trade ([ADR 0018](docs/adr/0018-daily-strategies-and-exploratory-evidence.md)). It cannot place real orders. Nothing here is investment advice.
+
+```powershell
+uv sync
+uv run sentinel desk open
+uv run sentinel desk refresh
+uv run sentinel desk research
+uv run sentinel desk run        # http://127.0.0.1:8321/
+```
+
+See the [operating guide](docs/10-operating-guide.md). The rest of this page describes the full design. The system is meant to run on a broker **practice account** until the evaluation gates in [docs/06-monitoring-and-evaluation.md](docs/06-monitoring-and-evaluation.md) are passed.
 
 ## The design in one paragraph
 

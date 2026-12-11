@@ -9,6 +9,7 @@ authors = [{ name = "Sunitha" }]
 dependencies = [
     "alembic>=1.13",
     "httpx>=0.27",
+    "langgraph>=1.3.2",
     "psycopg[binary]>=3.2",
     "pydantic>=2.9",
     "pyyaml>=6.0",
@@ -72,6 +73,7 @@ known-local-folder = ["safety", "support", "db"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "PLR0915", "PLC0415"]
 "src/sentinel/cli.py" = ["T201"]
+"src/sentinel/desk/commands.py" = ["T201"]
 # SQL there is assembled only from fixed identifier lists (roles, tables), never from input.
 "migrations/**" = ["S608"]
 "tests/db/**" = ["S608"]
@@ -210,3 +212,17 @@ source_modules = ["sentinel.llm", "sentinel.perception.news"]
 forbidden_modules = [
     "sentinel.risk", "sentinel.decision", "sentinel.execution", "sentinel.store",
 ]
+
+[[tool.importlinter.contracts]]
+name = "the desk cannot reach execution or change policy"
+type = "forbidden"
+source_modules = ["sentinel.desk"]
+forbidden_modules = ["sentinel.execution", "sentinel.risk.governance"]
+# The settings module asks the execution guard whether to refuse; it cannot place orders.
+ignore_imports = ["sentinel.config.settings -> sentinel.execution.guard"]
+
+[[tool.importlinter.contracts]]
+name = "the decision graph never consults a language model"
+type = "forbidden"
+source_modules = ["sentinel.decision", "sentinel.strategy", "sentinel.risk"]
+forbidden_modules = ["sentinel.llm"]
