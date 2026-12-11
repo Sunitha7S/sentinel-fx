@@ -84,5 +84,17 @@ REQUIRED_INVARIANTS: dict[str, str] = {
         "registry replaced; a quality report's fields, canonical JSON and hash agree; and an "
         "attestation is issued only by judging the rows themselves, never from a report."
     ),
+    "INV-GRAPH-01": "A failing agent, or the orchestrator itself, blocks every trade.",
+    "INV-EVIDENCE-01": (
+        "No paper trade without approved evidence for its detector; research on reference "
+        "rates is exploratory and can never approve one."
+    ),
+    "INV-LOOKAHEAD-01": "Future prices cannot change a past signal, verdict or result.",
+    "INV-DESK-HALT": (
+        "A desk starts HALTED, loosens only by human steps, halts at once on request even "
+        "during a cycle, and halts itself on shocks, drawdown and losing streaks."
+    ),
+    "INV-DESK-RECORD": "The desk runs only from an intact audit chain, in SHADOW mode.",
+    "INV-CONSOLE-01": "The console is local and can only make the desk more cautious.",
     "INV-EXEC-01": "Execution is disabled; live trading needs explicit, consistent enabling.",
 }

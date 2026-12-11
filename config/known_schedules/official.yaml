@@ -1,0 +1,22 @@
+# Scheduled market-moving events, transcribed by hand from official calendars on 2026-12-11.
+#
+# Central-bank dates: federalreserve.gov, ecb.europa.eu, bankofengland.co.uk, boj.or.jp.
+# They are cross-checked against the live pages on every cycle; a disagreement blocks trading.
+# US releases: bls.gov refuses automated clients, so these cannot be cross-checked. Where
+# sources conflicted (January CPI: 13 or 14) both days are listed.
+#
+# After `covered_through` the calendar counts as incomplete and everything is BLOCKED until
+# this file is extended. To extend: copy new dates from the official pages, raise the date.
+covered_through: 2027-04-15
+
+events:
+  USD:
+    - {title: FOMC decision, dates: [2027-01-27, 2027-03-17], time: "14:00", tz: America/New_York, minutes: 90, tier: 1, central_bank: true}
+    - {title: Employment Situation, dates: [2027-01-08, 2027-02-05, 2027-03-05, 2027-04-02], time: "08:30", tz: America/New_York, tier: 1}
+    - {title: Consumer Price Index, dates: [2027-01-13, 2027-01-14, 2027-02-11, 2027-03-10, 2027-04-13], time: "08:30", tz: America/New_York, tier: 1}
+  EUR:
+    - {title: ECB decision, dates: [2026-12-17, 2027-02-04, 2027-03-18], time: "14:15", tz: Europe/Berlin, minutes: 75, tier: 1, central_bank: true}
+  GBP:
+    - {title: MPC decision, dates: [2026-12-17, 2027-02-04, 2027-03-18], time: "12:00", tz: Europe/London, minutes: 60, tier: 1, central_bank: true}
+  JPY:
+    - {title: MPM decision, dates: [2026-12-18, 2027-01-22, 2027-03-18], time: "12:00", tz: Asia/Tokyo, minutes: 270, tier: 1, central_bank: true}

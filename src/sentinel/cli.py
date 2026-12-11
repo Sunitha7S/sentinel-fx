@@ -22,6 +22,8 @@ Data layer (M2; database URL from ``SENTINEL_DATABASE_URL``):
   environment, 3 evaluation error
 * ``sentinel db-security-report [--output FILE]``  roles, grants, triggers vs intended matrix
 
+Desk: ``sentinel desk --help``; see docs/10-operating-guide.md.
+
 Database sessions are pinned to the least-privileged role for the job (``--db-role``).
 """
 
@@ -43,6 +45,7 @@ from sentinel.config.quality_loader import (
     load_quality_registry,
 )
 from sentinel.config.settings import SettingsError, load_settings
+from sentinel.desk import commands as desk
 from sentinel.domain.dataset import DatasetError, DatasetSpec
 from sentinel.domain.market_data import Timeframe
 from sentinel.domain.quality import QualityConfigError
@@ -116,6 +119,7 @@ def build_parser() -> argparse.ArgumentParser:
         report = sub.add_parser(name, help=helptext)
         report.add_argument("--output", type=Path, default=None)
         report.add_argument("--db-role", default=role)
+    desk.add_parser(sub)
     return parser
 
 
@@ -324,6 +328,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "data-report": lambda: _report(args),
         "data-gate": lambda: _data_gate(args),
         "db-security-report": lambda: _report(args),
+        "desk": lambda: desk.run(args),
     }
     handler = handlers.get(args.command or "")
     if handler is None:
